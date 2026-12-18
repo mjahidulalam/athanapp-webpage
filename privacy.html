@@ -619,6 +619,50 @@ footer{border-top:1px solid var(--lineSoft);padding:40px 0 32px;margin-top:56px}
   <h1 style="font-size:36px;margin-top:10px">Privacy Policy</h1>
   <p class="lede" style="margin-top:12px">Muadhin is built to do one job well while collecting as little as possible. This page explains exactly what data the app touches, what reaches our server, and why.</p>
   <div class="kv">
+   <div>Last updated<b>17 December 2026</b></div>
+   <div>Applies to<b>Muadhin for Android and iPhone</b></div>
+   <div>Contact<b><a href="mailto:privacy@muadhin.app">privacy@muadhin.app</a></b></div>
+  </div>
+ </div>
+</header>
+
+<main class="wrap doc">
+ <aside class="toc">
+  <h4>On this page</h4>
+  <a href="#summary">Summary</a>
+  <a href="#collect">What we collect</a>
+  <a href="#location">Location data</a>
+  <a href="#storage">Where data is stored</a>
+  <a href="#server">What reaches our server</a>
+  <a href="#third">Third-party services</a>
+  <a href="#permissions">Permissions explained</a>
+  <a href="#background">Background service</a>
+  <a href="#notcollected">What we don't do</a>
+  <a href="#children">Children's privacy</a>
+  <a href="#rights">Your choices</a>
+  <a href="#changes">Changes</a>
+  <a href="#contact">Contact</a>
+ </aside>
+
+ <div class="prose">
+  <div class="note"><p><strong style="color:#EAFBF3">In short:</strong> Muadhin uses your location to calculate prayer times. There is no account, no advertising, no analytics or tracking SDK, and your data is never sold. To coordinate phones, to start the Athan at prayer time on iPhone, and to remind you if the Athan is about to stop, a small amount of data reaches our servers, tied to a random install ID and never to your name — section 5 lists every piece and how long it's kept.</p></div>
+
+  <div class="block" id="summary">
+   <h2>1. Summary</h2>
+   <p>Muadhin ("the app", "we") is an Android and iPhone application that calculates Islamic prayer times for your location and plays the Athan (call to prayer) through Google Cast–compatible speakers on your home network.</p>
+   <p>It does not require an account, does not display advertising, and does not include analytics or tracking software. It never asks for your name, phone number or contacts. The only things that leave your phone are what's needed to fetch prayer times, find your city name, and make the Athan play reliably — each described below.</p>
+  </div>
+
+  <div class="block" id="collect">
+   <h2>2. What information the app uses</h2>
+   <table class="tbl">
+    <thead><tr><th>Data</th><th>Why</th><th>Where it goes</th></tr></thead>
+    <tbody>
+     <tr><td>Precise location<br><span style="font-weight:400;color:var(--tx3)">(GPS coordinates)</span></td><td>To calculate accurate prayer times and the Qibla direction</td><td>Stored on device; sent to the AlAdhan API and your phone's own geocoding service (section 6)</td></tr>
+     <tr><td>App settings</td><td>Calculation method, madhab, reciter, reminders, per-speaker volumes and prayers</td><td>Stored on device; on iPhone, the resulting prayer schedule is sent to our server (section 5)</td></tr>
+     <tr><td>Cast speaker info<br><span style="font-weight:400;color:var(--tx3)">(names, IDs, local IPs)</span></td><td>To find and connect to speakers on your Wi‑Fi</td><td>Stored on device; on iPhone, the speakers you've selected are sent to our server (section 5)</td></tr>
+     <tr><td>Prayers you mark as prayed</td><td>Your checkboxes, streaks and stats</td><td>Stored on device only</td></tr>
+     <tr><td>Playback history</td><td>So you can see whether each Athan played</td><td>Stored on device; iPhone results pass briefly through our server (section 5)</td></tr>
      <tr><td>Home screen and lock screen widgets<br><span style="font-weight:400;color:var(--tx3)">(only if you add one)</span></td><td>To show the next prayer, the day's prayer times and whether your speaker can be reached, without opening the app</td><td>Stored on device only. The app saves the coming days' prayer times, where they come from, and the result of its last speaker check where the widget can read them. To tell whether a missing speaker is worth a warning, the app checks whether your phone is on Wi‑Fi (not which network). Nothing from a widget is sent to our server</td></tr>
      <tr><td>Feedback you send<br><span style="font-weight:400;color:var(--tx3)">(optional)</span></td><td>So we can read and fix what you report</td><td>Sent to our server when you tap Send (section 5)</td></tr>
     </tbody>
@@ -658,6 +702,9 @@ footer{border-top:1px solid var(--lineSoft);padding:40px 0 32px;margin-top:56px}
      <tr><td>Install record<br><span style="font-weight:400;color:var(--tx3)">(iPhone only)</span>: install ID, push token, your upcoming prayer times, and the speakers you've selected (name, ID, local IP address, which prayers they play)</td><td>iPhone can't keep an app running in the background, so our server sends a notification at each prayer time, and that notification starts the Athan on your speaker. If you haven't opened the app and the week of prayer times is about to run out, it also sends one quiet notification asking you to open it</td><td>Updated whenever your settings change; deleted automatically if the app isn't opened for 90 days, or when you use Delete server data in Settings</td></tr>
      <tr><td>Prayer claims<br><span style="font-weight:400;color:var(--tx3)">(Android and iPhone)</span>: speaker ID, prayer name, date</td><td>So that when several phones share a speaker, only one plays each Athan</td><td>Deleted automatically after 48 hours</td></tr>
      <tr><td>Playback results<br><span style="font-weight:400;color:var(--tx3)">(iPhone only)</span>: speaker name, prayer, whether it played, error message</td><td>The part of iPhone that plays the Athan can't write to the app directly, so results wait on our server for the app to collect</td><td>Deleted as soon as the app collects them (next time it opens)</td></tr>
+     <tr><td>Push delivery check<br><span style="font-weight:400;color:var(--tx3)">(iPhone only)</span>: the details of each prayer-time notification just sent: install ID, prayer, time, and the selected speakers' names and local addresses</td><td>So that if a prayer-time notification does not reach your phone, we can send it once more</td><td>Deleted as soon as the app reports back; if it doesn't, about a minute later, when the notification is sent again</td></tr>
+     <tr><td>Athan reminder notice<br><span style="font-weight:400;color:var(--tx3)">(Android and iPhone)</span>: install ID, push token, platform, and your time zone's offset from UTC</td><td>To send one quiet notification, around 9:00 your time, if the Athan is about to stop because the app has not been opened for a while</td><td>Updated whenever the app opens; deleted automatically after 90 days without use (30 days if the push service reports the token dead), or when you use Delete server data in Settings. A token the push service reports as dead is marked and no longer used</td></tr>
+     <tr><td>Athan check-in<br><span style="font-weight:400;color:var(--tx3)">(Android only)</span>: install ID, push token, and whether a speaker is chosen and a prayer is switched on</td><td>The Athan on Android relies on the app running in the background. If that stops and the app is not opened, the Athan stops after a day or two, so we send one notification asking you to open the app</td><td>Sent once a day while the Athan is running; deleted automatically after 90 days without a check-in, or when you use Delete server data in Settings</td></tr>
      <tr><td>Feedback<br><span style="font-weight:400;color:var(--tx3)">(only if you send it)</span>: your message, its type, install ID, platform, app version, and your email only if you add one</td><td>So we can read, reply to, and fix what you report</td><td>Kept while it's useful for support; deleted on request, or when you use Delete server data in Settings</td></tr>
      <tr><td>Genuine-app check<br><span style="font-weight:400;color:var(--tx3)">(Android and iPhone)</span>: with each request the app sends a short-lived token that Apple or Google issues to show the request comes from the real Muadhin app. We read only whether the token is valid; we don't store it, and it is not tied to your install ID in our records</td><td>So automated scripts can't flood our server with fake requests or feedback</td><td>Not kept. A token expires within about an hour</td></tr>
     </tbody>
